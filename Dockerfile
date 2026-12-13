@@ -35,8 +35,8 @@ WORKDIR /work
 # 環境変数の設定
 ENV LANG=ja_JP.UTF-8
 
-# Node.js 18 をインストール（公式リポジトリ使用）
-RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - \
+# Node.js 26 LTS をインストール（NodeSource リポジトリ使用）
+RUN curl -fsSL https://deb.nodesource.com/setup_26.x | bash - \
     && apt-get install -y nodejs \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
