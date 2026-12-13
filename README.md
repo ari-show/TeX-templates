@@ -37,6 +37,8 @@
 
 ## 環境起動
 
+GitHub Actions でビルドした `ghcr.io/tcu-mikawalab/tex-templates:latest` を取得して起動します．初回起動時と更新時にはレジストリへのアクセスが必要です．パッケージが非公開の場合は `docker login ghcr.io` で認証してください．
+
 ```bash
 # コンテナを起動してシェルに入る
 docker compose run --rm texlive bash
@@ -54,7 +56,7 @@ VS Code Dev Containers を使う場合は，開発コンテナに入った状態
 
 ## 環境について
 
-- Ubuntu 22.04
+- Ubuntu 26.04
 - TeX Live
 - upLaTeX
 - latexmk
