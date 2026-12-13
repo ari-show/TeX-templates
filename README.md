@@ -8,6 +8,7 @@
 .
 ├── Dockerfile
 ├── compose.yaml
+├── docs/ : 初期準備と日常の使い方
 ├── contents/
 │   ├── 01_introduction.tex : 序論
 │   ├── 02_preparation.tex : 準備
@@ -27,34 +28,14 @@
 └── thesis.tex : メインファイル
 ```
 
-## 使い始める
+## ドキュメント
 
-1. `thesis.tex` のタイトル，氏名，学籍番号，提出日を変更する．
-2. `contents/cover.tex` の表紙情報を変更する．
-3. `contents/` 配下の各章に本文を書く．
-4. 図は `images/` に配置する．
-5. 参考文献は `ref.bib` に追加する．
-
-## 環境起動
-
-```bash
-# コンテナを起動してシェルに入る
-docker compose run --rm texlive bash
-```
-
-## PDF の生成
-
-コンテナ内で以下を実行します．
-
-```bash
-latexmk thesis.tex
-```
-
-VS Code Dev Containers を使う場合は，開発コンテナに入った状態で `thesis.tex` を保存すると LaTeX Workshop の設定でビルドできます．
+- [初期準備](docs/setup.md)：必要なツールの導入，GHCR の認証，イメージの取得
+- [日常の使い方](docs/usage.md)：論文の編集，PDF 生成，参考文献，textlint
 
 ## 環境について
 
-- Ubuntu 22.04
+- Ubuntu 26.04
 - TeX Live
 - upLaTeX
 - latexmk
@@ -64,7 +45,7 @@ VS Code Dev Containers を使う場合は，開発コンテナに入った状態
 
 Dependabot は npm パッケージ，GitHub Actions，Docker ベースイメージの更新を毎週確認し，更新用 PR を作成します．脆弱性のある依存関係は Dependabot alerts で検知し，修正可能な場合はセキュリティ更新 PR を作成します．
 
-GitHub Actions は PR，main ブランチへの push，毎週の定期実行で `npm audit --package-lock-only` を実行します．Dockerfile 内でインストールする apt パッケージや NodeSource のセットアップスクリプトは Dependabot の更新対象には含まれません．
+GitHub Actions は PR，main ブランチへの push，毎週の定期実行で `npm audit --package-lock-only` と CodeQL による Python・GitHub Actions の解析を実行します．CodeQL の結果は GitHub の Security タブで確認できます．Dockerfile 内でインストールする apt パッケージや NodeSource のセットアップスクリプトは Dependabot の更新対象には含まれません．
 
 ## 参考文献
 

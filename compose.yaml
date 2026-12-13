@@ -1,6 +1,7 @@
 services:
   texlive:
-    build: .
+    image: ghcr.io/tcu-mikawalab/tex-templates:latest
+    pull_policy: always
     container_name: texlive-jp
     volumes:
       - ./:/work

@@ -1,4 +1,5 @@
-FROM ubuntu:26.04
+# Ubuntu 26.04 (multi-platform image)
+FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
 # タイムゾーン設定（対話モード回避）
 ENV TZ=Asia/Tokyo
@@ -34,8 +35,8 @@ WORKDIR /work
 # 環境変数の設定
 ENV LANG=ja_JP.UTF-8
 
-# Node.js 18 をインストール（公式リポジトリ使用）
-RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - \
+# Node.js 26 LTS をインストール（NodeSource リポジトリ使用）
+RUN curl -fsSL https://deb.nodesource.com/setup_26.x | bash - \
     && apt-get install -y nodejs \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
