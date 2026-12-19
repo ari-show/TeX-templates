@@ -16,7 +16,7 @@ docker compose version
 
 ## GHCR の認証とイメージの取得
 
-このテンプレートは GitHub Actions が GitHub Container Registry（GHCR）に公開する `ghcr.io/tcu-mikawalab/tex-templates:latest` を使用します．イメージが公開されている場合，取得に認証は不要です．非公開の場合は，パッケージの読み取り権限を持つ GitHub アカウントで認証します．
+このテンプレートは GitHub Actions が GitHub Container Registry（GHCR）に公開する `ghcr.io/ari-show/tex-templates:latest` を使用します．ワークフローはリポジトリの所有者の名前空間（`ghcr.io/<owner>/tex-templates`）に公開するため，フォークした場合は環境変数 `TEX_IMAGE` で使用するイメージを指定できます（例：`TEX_IMAGE=ghcr.io/<owner>/tex-templates:latest docker compose pull texlive`）．イメージが公開されている場合，取得に認証は不要です．非公開の場合は，パッケージの読み取り権限を持つ GitHub アカウントで認証します．
 
 1. パッケージの管理者に，自分のアカウントへの読み取り権限を確認します．
 2. GitHub の設定で `read:packages` 権限を持つ personal access token（classic）を作成します．組織で SSO が必要な場合はトークンを組織に対して承認します．
