@@ -1,6 +1,6 @@
 services:
   texlive:
-    image: ghcr.io/tcu-mikawalab/tex-templates:latest
+    image: ${TEX_IMAGE:-ghcr.io/ari-show/tex-templates:latest}
     pull_policy: always
     container_name: texlive-jp
     volumes:
